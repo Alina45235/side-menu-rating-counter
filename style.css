@@ -1,0 +1,629 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    transition: all 0.3s ease;
+}
+
+/* === SIDEBAR MENU === */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1a202c 0%, #2d3748 100%);
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+    transition: width 0.3s ease;
+    overflow: hidden;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+body.menu-collapsed .sidebar {
+    width: 70px;
+}
+
+/* Заголовок меню */
+.menu-header {
+    padding: 25px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.menu-header:hover {
+    background: rgba(102, 126, 234, 0.2);
+}
+
+.menu-header i {
+    color: #667eea;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: all 0.3s;
+}
+
+.menu-header span {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+    transition: opacity 0.3s;
+}
+
+body.menu-collapsed .menu-header span {
+    opacity: 0;
+    width: 0;
+}
+
+body.menu-collapsed .menu-header i {
+    margin-right: 0;
+    font-size: 1.8rem;
+}
+
+/* Пункты меню */
+.menu-items {
+    padding: 20px 0;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    color: #cbd5e0;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.menu-item:hover {
+    background: rgba(102, 126, 234, 0.15);
+    color: white;
+    border-left-color: #667eea;
+    padding-left: 25px;
+}
+
+.menu-item.active {
+    background: rgba(102, 126, 234, 0.25);
+    color: white;
+    border-left-color: #667eea;
+    font-weight: 600;
+}
+
+.menu-item i {
+    font-size: 1.3rem;
+    min-width: 30px;
+    transition: all 0.3s;
+}
+
+.menu-item span {
+    font-size: 1.1rem;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+}
+
+body.menu-collapsed .menu-item span {
+    opacity: 0;
+    width: 0;
+}
+
+/* Подсказка внизу */
+.collapse-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #a0aec0;
+    font-size: 0.9rem;
+    padding: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    transition: opacity 0.3s;
+}
+
+body.menu-collapsed .collapse-hint {
+    opacity: 0;
+}
+
+/* === ОСНОВНОЙ КОНТЕНТ === */
+.main-content {
+    flex: 1;
+    margin-left: 250px;
+    padding: 40px;
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+}
+
+body.menu-collapsed .main-content {
+    margin-left: 70px;
+}
+
+/* Секции заданий */
+.task-section {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.task-title {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.task-desc {
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* === ЗАДАНИЕ 2: ЗВЕЗДНЫЙ РЕЙТИНГ === */
+.star-section {
+    background: linear-gradient(135deg, #fff9e6, #ffeaa7);
+    border: 2px solid #fbbf24;
+}
+
+.rating-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.rating-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+}
+
+.rating-header h3 {
+    color: #d97706;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.current-rating {
+    background: white;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #f59e0b;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+    border: 2px solid #fbbf24;
+}
+
+#ratingValue {
+    color: #92400e;
+    font-size: 2.2rem;
+}
+
+/* Звезды */
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.star {
+    font-size: 4.5rem;
+    cursor: pointer;
+    color: #cbd5e0;
+    transition: all 0.3s ease;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform-origin: center;
+}
+
+.star:hover {
+    transform: scale(1.2);
+    color: #fbbf24;
+}
+
+.star.active {
+    color: #f59e0b;
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+}
+
+.star.active:hover {
+    color: #f59e0b;
+}
+
+/* Элементы управления */
+.rating-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 2px solid rgba(251, 191, 36, 0.3);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.keyboard-hint p {
+    color: #92400e;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.keys {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.key {
+    background: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #92400e;
+    border: 2px solid #fbbf24;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(251, 191, 36, 0.2);
+}
+
+.reset-btn {
+    background: linear-gradient(90deg, #ef4444, #f87171);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    border: none;
+    font-size: 1rem;
+}
+
+.reset-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.reset-btn i {
+    font-size: 1.1rem;
+}
+
+/* Анимация для звезд */
+@keyframes starPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.star.active.pulse {
+    animation: starPulse 0.3s ease;
+}
+
+/* Сообщение о управлении с клавиатуры */
+.key-hint-message {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(45, 55, 72, 0.95);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1000;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+    
+    .main-content {
+        margin-left: 70px;
+        padding: 20px;
+    }
+    
+    body.menu-expanded .sidebar {
+        width: 250px;
+    }
+    
+    body.menu-expanded .main-content {
+        margin-left: 250px;
+    }
+    
+    .stars {
+        gap: 10px;
+    }
+    
+    .star {
+        font-size: 3.5rem;
+    }
+    
+    .rating-controls {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .keys {
+        justify-content: center;
+    }
+}
+
+/* === ЗАДАНИЕ 3: СЧЕТЧИК === */
+.counter-section {
+    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+    border: 2px solid #0ea5e9;
+}
+
+.counter-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.counter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(14, 165, 233, 0.3);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.counter-header h3 {
+    color: #0369a1;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.counter-limits {
+    background: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    color: #0ea5e9;
+    font-weight: 600;
+    border: 2px solid #0ea5e9;
+    box-shadow: 0 3px 10px rgba(14, 165, 233, 0.2);
+}
+
+.counter-limits .limit {
+    color: #075985;
+    font-weight: bold;
+}
+
+/* Отображение числа */
+.counter-display {
+    margin: 40px 0;
+    text-align: center;
+}
+
+.counter-value {
+    font-size: 6rem;
+    font-weight: bold;
+    color: #075985;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    display: inline-block;
+    min-width: 200px;
+    box-shadow: 
+        0 10px 30px rgba(14, 165, 233, 0.2),
+        inset 0 0 0 4px #0ea5e9;
+    user-select: none;
+    cursor: default;
+    transition: all 0.3s ease;
+}
+
+.counter-value:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 15px 40px rgba(14, 165, 233, 0.3),
+        inset 0 0 0 4px #0ea5e9;
+}
+
+/* Кнопки управления */
+.counter-controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.counter-btn {
+    padding: 18px 40px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.counter-btn i {
+    font-size: 1.5rem;
+}
+
+.decrease-btn {
+    background: linear-gradient(135deg, #ef4444, #f87171);
+    color: white;
+}
+
+.decrease-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+.increase-btn {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+}
+
+.increase-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #059669, #10b981);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.counter-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Управление с клавиатуры */
+.counter-keyboard {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 30px 0;
+    text-align: center;
+    border: 2px solid #cbd5e0;
+}
+
+.counter-keyboard p {
+    color: #4a5568;
+    font-weight: 600;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.keyboard-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.key-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.key-btn kbd {
+    background: #1a202c;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    min-width: 80px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 2px solid #4a5568;
+}
+
+.key-btn span {
+    color: #4a5568;
+    font-weight: 600;
+}
+
+/* Кнопка сброса */
+.counter-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 20px auto 0;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    border: none;
+    font-size: 1.1rem;
+}
+
+.counter-reset:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+/* Анимация изменения числа */
+@keyframes pulseIncrease {
+    0% { transform: scale(1); color: #075985; }
+    50% { transform: scale(1.1); color: #10b981; }
+    100% { transform: scale(1); color: #075985; }
+}
+
+@keyframes pulseDecrease {
+    0% { transform: scale(1); color: #075985; }
+    50% { transform: scale(0.9); color: #ef4444; }
+    100% { transform: scale(1); color: #075985; }
+}
+
+.pulse-increase {
+    animation: pulseIncrease 0.3s ease;
+}
+
+.pulse-decrease {
+    animation: pulseDecrease 0.3s ease;
+}
+
+/* Сообщение о запрете ввода */
+.input-blocked-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(239, 68, 68, 0.95);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1000;
+    max-width: 300px;
+}
+
+/* Адаптивность для счетчика */
+@media (max-width: 768px) {
+    .counter-value {
+        font-size: 4rem;
+        padding: 20px;
+        min-width: 150px;
+    }
+    
+    .counter-btn {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+    }
+    
+    .keyboard-buttons {
+        gap: 20px;
+    }
+    
+    .key-btn kbd {
+        padding: 12px 20px;
+        font-size: 1.5rem;
+        min-width: 60px;
+    }
+}

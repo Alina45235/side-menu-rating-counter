@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Задания 1-3</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Боковое меню - Задание 1 -->
+    <aside class="sidebar">
+        <div class="menu-header" id="menuToggle">
+            <i class="fas fa-bars"></i>
+            <span>MENU</span>
+        </div>
+        
+        <nav class="menu-items">
+            <a href="#" class="menu-item">
+                <i class="fas fa-edit"></i>
+                <span>EDIT</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-star"></i>
+                <span>FAVORITES</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-history"></i>
+                <span>HISTORY</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>SECURITY</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>SETTINGS</span>
+            </a>
+        </nav>
+        
+        <div class="collapse-hint">
+            Нажмите MENU или ESC
+        </div>
+    </aside>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <!-- Задание 1 демо -->
+        <section class="task-section">
+            <h1 class="task-title">Задание 1: Боковое меню</h1>
+            <p class="task-desc">Меню слева можно развернуть/свернуть</p>
+        </section>
+
+        <!-- Задание 2: Звездный рейтинг -->
+        <section class="task-section star-section">
+            <h2 class="task-title">Задание 2: Звездный рейтинг</h2>
+            
+            <div class="rating-container">
+                <div class="rating-header">
+                    <h3>Star Rating:</h3>
+                    <div class="current-rating">
+                        <span id="ratingValue">0</span>/5
+                    </div>
+                </div>
+                
+                <div class="stars" id="stars">
+                    <div class="star" data-value="1">★</div>
+                    <div class="star" data-value="2">★</div>
+                    <div class="star" data-value="3">★</div>
+                    <div class="star" data-value="4">★</div>
+                    <div class="star" data-value="5">★</div>
+                </div>
+                
+                <div class="rating-controls">
+                    <div class="keyboard-hint">
+                        <p>Управление:</p>
+                        <div class="keys">
+                            <span class="key">Цифры 1-5</span>
+                            <span class="key">Стрелки ↑↓</span>
+                            <span class="key">Клик по звезде</span>
+                        </div>
+                    </div>
+                    
+                    <div class="reset-btn" id="resetRating">
+                        <i class="fas fa-redo"></i>
+                        Сбросить
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Задание 3: Счетчик -->
+        <section class="task-section counter-section">
+            <h2 class="task-title">Задание 3: Числовой счетчик</h2>
+            
+            <div class="counter-container">
+                <div class="counter-header">
+                    <h3>Измените число:</h3>
+                    <div class="counter-limits">
+                        Диапазон: <span class="limit">0</span> - <span class="limit">100</span>
+                    </div>
+                </div>
+                
+                <div class="counter-display">
+                    <div class="counter-value" id="counterValue" contenteditable="false">10</div>
+                </div>
+                
+                <div class="counter-controls">
+                    <button class="counter-btn decrease-btn" id="decreaseBtn">
+                        <i class="fas fa-minus"></i>
+                        Меньше
+                    </button>
+                    
+                    <button class="counter-btn increase-btn" id="increaseBtn">
+                        <i class="fas fa-plus"></i>
+                        Больше
+                    </button>
+                </div>
+                
+                <div class="counter-keyboard">
+                    <p>Или используйте клавиши:</p>
+                    <div class="keyboard-buttons">
+                        <div class="key-btn">
+                            <kbd>↓</kbd>
+                            <span>Уменьшить</span>
+                        </div>
+                        <div class="key-btn">
+                            <kbd>↑</kbd>
+                            <span>Увеличить</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="counter-reset" id="counterReset">
+                    <i class="fas fa-sync-alt"></i>
+                    Сбросить на 10
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
